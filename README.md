@@ -9,10 +9,40 @@ npm install
 npm run dev
 ```
 
+Node 22.18 or newer runs the docs build, which is TypeScript. `npm run dev`
+and `npm run build` build the docs content first (see below); `npm run docs`
+builds it alone.
+
 ## Build
 
 ```bash
 npm run build
+```
+
+## Checks
+
+```bash
+npm run typecheck
+npm test
+```
+
+A pull request into `main` runs the type check, the build and the tests, and
+publishes nothing.
+
+## Docs
+
+`docs.html` shows Lindblad's own documentation: the README, the walkthrough,
+the guides, the algorithm and API pages, and the changelog one release at a
+time. `tools/docs/build.ts` takes them from the newest Lindblad release tag
+(four numbers, as `1.1.31.3`), renders the Markdown to HTML with the math
+typeset and the code coloured, and writes it with the tree and the search
+index to `public/docs-content/`, which is not committed. `tools/docs/config.ts`
+lists the docs and the order the tree shows them in.
+
+To build from a local Lindblad checkout instead of the public repository:
+
+```bash
+LINDBLAD_DOCS_SOURCE=../lindblad LINDBLAD_DOCS_REF=1.1.31.3 npm run docs
 ```
 
 ## Pages
@@ -20,6 +50,7 @@ npm run build
 - `index.html` - overview
 - `algorithms.html` - algorithm catalogue
 - `benchmarks.html` - performance charts
+- `docs.html` - Lindblad's documentation and changelog
 - `contact.html` - inquiry form
 - `license.html` - license summary
 
