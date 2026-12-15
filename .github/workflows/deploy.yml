@@ -1,7 +1,12 @@
 name: Deploy to GitHub Pages
 
+# A push to main builds and publishes the site. A pull request into main runs
+# the same checks and publishes nothing.
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
@@ -11,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('check-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -22,18 +27,25 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
-      - run: npm install
+      - run: npm ci
+      - run: npm run typecheck
+      # The build takes the docs from Lindblad's newest release tag.
       - run: npm run build
+      - run: npm test
+        env:
+          DOCS_REQUIRE_CONTENT: '1'
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
           overwrite: true
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

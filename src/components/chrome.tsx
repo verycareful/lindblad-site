@@ -45,6 +45,7 @@ export function Nav({ active = 'home' }: { active?: PageName }) {
           <a href="index.html" className={"nav-link" + (active === 'home' ? ' active' : '')}>OVERVIEW</a>
           <a href="algorithms.html" className={"nav-link" + (active === 'algorithms' ? ' active' : '')}>ALGORITHMS</a>
           <a href="benchmarks.html" className={"nav-link" + (active === 'benchmarks' ? ' active' : '')}>BENCHMARKS</a>
+          <a href="docs.html" className={"nav-link" + (active === 'docs' ? ' active' : '')}>DOCS</a>
           <a href="license.html" className={"nav-link" + (active === 'license' ? ' active' : '')}>LICENSE</a>
           <a href="contact.html" className={"nav-link" + (active === 'contact' ? ' active' : '')}>CONTACT</a>
           <a href="https://github.com/verycareful/lindblad" target="_blank" rel="noopener" className="nav-link" title="Source on GitHub">↗ GITHUB</a>
@@ -78,7 +79,7 @@ export function Footer() {
               <div className="label">PRODUCT</div>
               <a className="text-dim" href="algorithms.html">Algorithms</a>
               <a className="text-dim" href="benchmarks.html">Benchmarks</a>
-              <a className="text-dim" href="#docs">Documentation</a>
+              <a className="text-dim" href="docs.html">Documentation</a>
             </div>
             <div className="flex-col gap-8">
               <div className="label">PROJECT</div>
