@@ -1,0 +1,161 @@
+/* ───── Docs page: tree, reading column, contents or releases ───── */
+
+.docs-page { padding-top: 40px; padding-bottom: 96px; min-height: 70vh; }
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 200px;
+  grid-template-areas: "side reading aside";
+  gap: 48px;
+}
+.docs-side { grid-area: side; }
+.docs-reading { grid-area: reading; min-width: 0; }
+.docs-aside { grid-area: aside; }
+
+.docs-side,
+.docs-aside {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  font-size: var(--t-sm);
+}
+
+.docs-side .label,
+.docs-aside .label { margin: 0 0 10px; font-weight: 400; }
+
+.docs-status { padding: 48px 0; color: var(--ink-dim); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Search */
+.docs-search { position: relative; margin-bottom: 28px; }
+.docs-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+}
+.docs-search input:focus { outline: 1px solid var(--orange); outline-offset: -1px; }
+.docs-search-results {
+  margin: 6px 0 0; padding: 4px; list-style: none;
+  border: 1px solid var(--rule-strong); background: var(--surface);
+}
+.docs-search-results a { display: block; padding: 6px 8px; }
+.docs-search-results a:hover,
+.docs-search-results li:first-child a { background: var(--surface-2); }
+.docs-search-title { display: block; color: var(--ink); }
+.docs-search-group,
+.docs-search-empty { color: var(--ink-faint); font-family: var(--font-mono); font-size: var(--t-xs); }
+.docs-search-empty { margin: 8px 0 0; }
+
+/* Tree, contents, releases */
+.docs-contents-button { display: none; }
+.docs-tree-group + .docs-tree-group { margin-top: 28px; }
+.docs-tree ul,
+.docs-aside ul { margin: 0; padding: 0; list-style: none; }
+.docs-tree a {
+  display: block;
+  padding: 4px 10px;
+  border-left: 1px solid var(--rule);
+  color: var(--ink-dim);
+}
+.docs-tree a:hover { color: var(--ink); border-left-color: var(--rule-strong); }
+.docs-tree a[aria-current="page"],
+.docs-releases a[aria-current="page"] {
+  color: var(--ink);
+  border-left-color: var(--orange);
+  background: var(--surface-2);
+}
+.docs-aside a { display: block; padding: 3px 0; color: var(--ink-dim); }
+.docs-aside a:hover { color: var(--ink); }
+.docs-toc-depth-3 a { padding-left: 12px; }
+.docs-releases a {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 4px 8px; border-left: 1px solid var(--rule);
+}
+.docs-release-date { color: var(--ink-faint); font-family: var(--font-mono); font-size: var(--t-xs); white-space: nowrap; }
+
+.docs-pager {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin: 24px 0; font-size: var(--t-sm);
+}
+.docs-pager a { color: var(--blue); }
+.docs-pager a:hover { color: var(--ink); }
+
+/* Reading column */
+.docs-source { margin: 0 0 28px; color: var(--ink-faint); font-size: var(--t-xs); }
+.docs-source a { color: var(--blue); }
+
+.docs-body { line-height: 1.7; overflow-wrap: break-word; }
+.docs-body h1,
+.docs-body h2,
+.docs-body h3,
+.docs-body h4 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  scroll-margin-top: 84px;
+}
+.docs-body h1 { margin: 0 0 20px; font-size: var(--t-xl); }
+.docs-body h2 { margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: var(--t-lg); }
+.docs-body h3 { margin: 32px 0 10px; font-size: var(--t-md); }
+.docs-body h4 { margin: 24px 0 8px; font-size: var(--t-base); }
+.docs-body a { color: var(--blue); }
+.docs-body a:hover { text-decoration: underline; }
+.docs-body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.docs-body pre.code-block { margin: 20px 0; }
+.docs-body pre.code-block code { font-family: inherit; }
+.docs-body table {
+  display: block; max-width: 100%; overflow-x: auto;
+  border-collapse: collapse; font-size: var(--t-sm); margin: 20px 0;
+}
+.docs-body th,
+.docs-body td { padding: 6px 12px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.docs-body th { background: var(--surface-2); font-weight: 500; }
+.docs-body blockquote {
+  margin: 20px 0; padding: 2px 18px;
+  border-left: 2px solid var(--orange-dim); color: var(--ink-dim);
+}
+.docs-body hr { height: 1px; border: 0; background: var(--rule); margin: 32px 0; }
+.docs-body ul,
+.docs-body ol { padding-left: 24px; }
+.docs-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Narrow screens: the contents list goes; the releases list moves above the
+   release, so another release is still one click away. */
+@media (max-width: 1100px) {
+  .docs-layout { grid-template-columns: 200px minmax(0, 1fr); grid-template-areas: "side reading"; }
+  .docs-layout:has(.docs-releases) { grid-template-areas: "side aside" "side reading"; }
+  .docs-aside { display: none; }
+  .docs-aside.docs-releases { display: block; position: static; max-height: 220px; }
+}
+
+@media (max-width: 760px) {
+  .docs-page { padding-top: 24px; }
+  .docs-layout,
+  .docs-layout:has(.docs-releases) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "side" "aside" "reading";
+    gap: 24px;
+  }
+  .docs-side { position: static; max-height: none; }
+  .docs-contents-button { display: inline-flex; }
+  .docs-tree { display: none; margin-top: 16px; }
+  .docs-layout[data-tree-open] .docs-tree { display: block; }
+}

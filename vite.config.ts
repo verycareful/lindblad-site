@@ -14,6 +14,7 @@ export default defineConfig({
         index: resolve(rootDir, 'index.html'),
         algorithms: resolve(rootDir, 'algorithms.html'),
         benchmarks: resolve(rootDir, 'benchmarks.html'),
+        docs: resolve(rootDir, 'docs.html'),
         contact: resolve(rootDir, 'contact.html'),
         license: resolve(rootDir, 'license.html'),
       },
