@@ -35,6 +35,8 @@ const API: [string, string][] = [
   ['qudit-simulators', 'Qudit simulators'],
   ['gates', 'Gates'],
   ['operators', 'Operators'],
+  ['gate-analysis', 'Gate analysis'],
+  ['linalg', 'Matrix decompositions'],
   ['simulators', 'Simulators'],
   ['statevector', 'Statevector'],
   ['failures', 'Failures'],
