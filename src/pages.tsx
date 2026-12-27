@@ -20,7 +20,7 @@ function HomeHero() {
       <div className="container">
         <div className="flex gap-12 items-center">
           <span className="dot-pulse" />
-          <span className="eyebrow">RELEASE 1.1.33.1 · 4237/4247 TESTS PASSING · 434 SUITES</span>
+          <span className="eyebrow">RELEASE 1.1.34.0 · 4369/4379 TESTS PASSING · 452 SUITES</span>
         </div>
         <h1 className="h-display mt-24">
           Quantum
@@ -61,7 +61,7 @@ function HomeHero() {
           <Stat label="QUBITS BENCHED" value={<Counter to={20} />} sub="MA-QAOA layerwise · 1380 params" />
           <Stat label="SIMULATOR BACKENDS" value={<Counter to={4} />} sub="Statevector · DM · Clifford · MPS" accent="var(--orange)" />
           <Stat label="ALGORITHMS" value={<Counter to={10} />} sub="VQE · QAOA · MA-QAOA · Grover · QPE · BV · DJ · Simon · QFT · Shor" accent="var(--blue)" />
-          <Stat label="LINES OF C++" value={<Counter to={42000} suffix="+" />} sub="4247 unit tests · 434 test suites" />
+          <Stat label="LINES OF C++" value={<Counter to={42000} suffix="+" />} sub="4379 unit tests · 452 test suites" />
         </div>
       </div>
     </section>
@@ -271,7 +271,7 @@ function LaunchSection() {
           num="04 / 06"
           kicker="QUICK START"
           title="From clone to circuit in 90 seconds."
-          desc="CMake 3.21+, a C++23 compiler, and OpenMP. Eigen, autonne, FLOP, NLopt, GoogleTest, and Google Benchmark are fetched automatically."
+          desc="CMake 3.25+, a C++23 compiler, and OpenMP. Eigen, autonne, FLOP, GoogleTest, and Google Benchmark are fetched automatically."
         />
         <div className="grid" style={{ gridTemplateColumns: '1.1fr 1fr', gap: 16 }}>
           <div className="card" style={{ padding: 0 }}>
@@ -287,14 +287,14 @@ function LaunchSection() {
 
     <span class="cm"># Or fetch from GitHub:</span>
     <span class="cm"># GIT_REPOSITORY git@github.com:verycareful/lindblad.git</span>
-    <span class="cm"># GIT_TAG        1.1.33.1</span>
+    <span class="cm"># GIT_TAG        1.1.34.0</span>
 )
 <span class="fn">FetchContent_MakeAvailable</span>(lindblad)
 
 <span class="fn">target_link_libraries</span>(my_app <span class="ty">PRIVATE</span> lindblad_core)`
             }} />
             <div className="flex justify-between items-center" style={{ padding: '10px 18px', borderTop: '1px solid var(--rule)', background: 'var(--surface-2)' }}>
-              <span className="mono text-faint" style={{ fontSize: 11 }}>LATEST RELEASE · 1.1.33.1</span>
+              <span className="mono text-faint" style={{ fontSize: 11 }}>LATEST RELEASE · 1.1.34.0</span>
               <a href="https://github.com/verycareful/lindblad/releases" target="_blank" rel="noopener" className="mono" style={{ fontSize: 11, color: 'var(--orange)' }}>↗ ALL RELEASES</a>
             </div>
           </div>
@@ -323,7 +323,7 @@ $ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \\
    [214/214] Linking liblindblad_core.a
 
 $ ctest --test-dir build --output-on-failure
-   4237/4247 tests passed across 434 suites`
+   4369/4379 tests passed across 452 suites`
               }} />
             </div>
           </div>
@@ -331,7 +331,7 @@ $ ctest --test-dir build --output-on-failure
 
         <div className="flex gap-12 mt-16" style={{ flexWrap: 'wrap' }}>
           <a href="https://github.com/verycareful/lindblad" target="_blank" rel="noopener" className="btn btn-primary">↗ github.com/verycareful/lindblad</a>
-          <a href="https://github.com/verycareful/lindblad/releases/tag/1.1.33.1" target="_blank" rel="noopener" className="btn">↗ 1.1.33.1 RELEASE NOTES</a>
+          <a href="https://github.com/verycareful/lindblad/releases/tag/1.1.34.0" target="_blank" rel="noopener" className="btn">↗ 1.1.34.0 RELEASE NOTES</a>
         </div>
       </div>
     </section>
@@ -427,7 +427,7 @@ const ALGOS = [
     name: 'VQE',
     full: 'Variational Quantum Eigensolver',
     family: 'Variational',
-    desc: 'Find the ground state of a Hamiltonian by minimising ⟨ψ(θ)|H|ψ(θ)⟩ over a parameterized ansatz. LINDBLAD ships hardware-efficient and UCCSD-style ansatze with NLopt-driven optimization.',
+    desc: 'Find the ground state of a Hamiltonian by minimising ⟨ψ(θ)|H|ψ(θ)⟩ over a parameterized ansatz. LINDBLAD ships hardware-efficient and UCCSD-style ansatze, optimized with COBYLA, Nelder-Mead or BOBYQA.',
     inputs: ['SparsePauliOp Hamiltonian', 'Ansatz generator', 'Initial parameters θ₀'],
     outputs: ['final_cost (eigenvalue estimate)', 'optimal_params θ*', 'convergence trace'],
     sims: ['Statevector', 'Density Matrix', 'MPS'],
@@ -1242,7 +1242,7 @@ export function BenchmarksPage() {
 const FAQ_ITEMS = [
   { q: 'Can I evaluate LINDBLAD before committing to a commercial license?', a: 'It depends on your situation. If you are an individual researcher or academic, the non-commercial license covers evaluation at no cost. If you represent a for-profit organization, any use — including evaluation and benchmarking — constitutes Commercial Use under §1.5 of the SLA and requires a commercial license agreement. Contact us to discuss terms before running it in a company context.' },
   { q: 'Is academic access automatic?', a: 'Yes. The source is published on GitHub at github.com/verycareful/lindblad and is available via CMake FetchContent or release tarballs. Academic and non-commercial use is free under the SLA — no request required.' },
-  { q: 'Can I publish benchmarks comparing LINDBLAD to other simulators?', a: 'Yes, under the academic license. We ask that you cite the release version you benchmarked (e.g. 1.1.33.1) and report hardware specs alongside any performance numbers.' },
+  { q: 'Can I publish benchmarks comparing LINDBLAD to other simulators?', a: 'Yes, under the academic license. We ask that you cite the release version you benchmarked (e.g. 1.1.34.0) and report hardware specs alongside any performance numbers.' },
   { q: 'Do you accept community contributions?', a: 'Yes — contributions are welcome from both commercial and non-commercial users, and every PR will be considered. LINDBLAD is maintained by a single author, so reviews may not be quick unless the contribution fixes a major bug. Note that Contributors retain copyright but grant the author a perpetual irrevocable license to use and commercialize the contribution — see §6.3 of the SLA. Review before submitting.' },
   { q: 'Can I request new features?', a: 'Yes, requests are considered. Feature requests from commercial consumers are prioritized; community feature requests are evaluated as time permits.' },
 ] as const;
@@ -1441,7 +1441,7 @@ const KEY_TERMS = [
   { n: '§5', title: 'Attribution & citations', body: 'Academic users must cite Lindblad in publications that use it. The CITATION.cff file in the repository contains the canonical citation entry.' },
   { n: '§6.3', title: 'Contributions', body: 'By submitting any contribution (PR, code snippet, bug fix), you irrevocably assign full copyright ownership of that contribution to the author.' },
   { n: '§8', title: 'Warranty', body: 'The software is provided AS IS, without warranty of any kind. Suitability for any particular purpose must be evaluated by the licensee.' },
-  { n: '§14', title: 'Third-party components', body: 'This software incorporates open-source dependencies (Eigen, NLopt, GoogleTest, Google Benchmark, pybind11). Their license notices are in the NOTICE file. Your obligations under those licenses are independent of and in addition to this Agreement.' },
+  { n: '§14', title: 'Third-party components', body: 'This software incorporates open-source dependencies (Eigen, autonne, FLOP, GoogleTest, Google Benchmark, pybind11). Their license notices are in the NOTICE file. Your obligations under those licenses are independent of and in addition to this Agreement.' },
 ] as const;
 
 function LicensePaths() {
@@ -1525,7 +1525,7 @@ function CitationSection() {
 <span class="ty">authors</span>:
   - <span class="ty">family-names</span>: <span class="st">"Suresh"</span>
     <span class="ty">given-names</span>:  <span class="st">"Sricharan"</span>
-<span class="ty">version</span>:      <span class="st">"1.1.33.1"</span>
+<span class="ty">version</span>:      <span class="st">"1.1.34.0"</span>
 <span class="ty">date-released</span>: <span class="st">"2026-12-27"</span>
 <span class="ty">license</span>:      <span class="st">"Lindblad-SLA-2.3"</span>`
         }} />
@@ -1536,7 +1536,8 @@ function CitationSection() {
 
 const THIRD_PARTY_DEPS = [
   { name: 'Eigen', version: '5.0.0', license: 'MPL-2.0', note: 'Primarily MPL-2.0; individual files carry Apache-2.0 or BSD-3-Clause terms, reproduced in NOTICE. Contains no GPL or LGPL code.' },
-  { name: 'NLopt', version: '2.7.1', license: 'LGPL-2.1-or-later', note: 'Statically linked. Lindblad is source-available, so you can recompile against a modified NLopt (satisfies LGPL §6 relinking).' },
+  { name: 'FLOP', version: '0.1.2.3', license: 'MPL-2.0', note: 'COBYLA, Nelder-Mead and BOBYQA for the variational algorithms. Consumed unmodified and statically linked.' },
+  { name: 'autonne', version: '0.3.1', license: 'Apache 2.0', note: 'SVD kernels of the matrix-product-state simulators. Statically linked.' },
   { name: 'GoogleTest', version: '1.14.0', license: 'BSD 3-Clause', note: 'Test suite only — not linked into any production binary.' },
   { name: 'Google Benchmark', version: '1.8.3', license: 'Apache 2.0', note: 'Optional benchmark suite only — not linked into any production binary.' },
   { name: 'pybind11', version: '2.12.0', license: 'BSD 3-Clause', note: 'Optional Python bindings (LINDBLAD_BUILD_PYTHON=ON).' },
